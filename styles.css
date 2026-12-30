@@ -121,6 +121,12 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .nature-badge.intl { background: var(--gold-bg); color: #9a7437; }
 .nature-badge.cn { background: var(--blue-50); color: var(--navy-700); }
 .nature-note { font-size: 9px; color: #a1733b; }
+.horizon-badge { font-size: 10px; padding: 2px 7px; border-radius: 4px; font-weight: 600; color: #fff; background: #7b5bd6; white-space: nowrap; }
+.horizon-column { display: grid; gap: 26px; min-width: 0; }
+.horizon-section .horizon-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 2px 12px; border-bottom: 2px solid var(--navy-900); }
+.horizon-section .horizon-head h2 { margin: 0; font-size: 18px; letter-spacing: 1px; }
+.horizon-section .horizon-head p { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+.horizon-section .horizon-head .result-count { color: var(--muted); font-size: 11px; flex: none; }
 .news-title { margin: 8px 0 7px; padding: 0; border: 0; background: none; color: var(--ink); font-size: 16px; line-height: 1.5; text-align: left; font-weight: 650; }
 .news-title:hover { color: var(--navy-600); }
 .news-summary { margin: 0; color: #617286; font-size: 12px; line-height: 1.75; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
