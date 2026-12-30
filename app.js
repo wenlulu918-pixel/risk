@@ -43,10 +43,12 @@
     view: "daily", category: "全部", minScore: 0, search: "", sort: "score",
     saved: new Set(load("saved", [])), reported: new Set(load("reported", [])), hidden: new Set(load("hidden", [])),
     customSources: load("customSources", []), favorites: new Set(load("favorites", [])),
-    topicTab: "all", sourceType: "全部", sourceCategory: "全部", sourcePriority: "全部", sourceQuery: ""
+    topicTab: "all", sourceType: "全部", sourceCategory: "全部", sourcePriority: "全部", sourceQuery: "", selectedDate: "latest"
   };
+  const history = Array.isArray(window.HISTORY?.batches) ? window.HISTORY.batches : [];
   const allSources = () => [...state.customSources, ...baseSources];
-  const getNews = (id) => news.find(n => n.id === id);
+  const getNews = (id) => news.find(n => n.id === id) || history.flatMap(b => b.items).find(n => n.id === id);
+  const activeNews = () => state.selectedDate === "latest" ? news : ((history.find(b => b.batchDate === state.selectedDate) || {}).items || news);
   const natureTier = { "事件": 0, "境外政策": 1, "中国政策": 2 };
   const natureDemotion = { "事件": 0, "境外政策": 6, "中国政策": 14 };
   const natureLabel = { "事件": "突发事件", "境外政策": "境外规则", "中国政策": "政策发布" };
@@ -61,7 +63,7 @@
   });
   const filteredNews = () => {
     const q = state.search.trim().toLowerCase();
-    return sortedNews(news.filter(n => {
+    return sortedNews(activeNews().filter(n => {
       if (state.hidden.has(n.id)) return false;
       if (state.category !== "全部" && n.category !== state.category) return false;
       if (effScore(n) < state.minScore) return false;
@@ -71,7 +73,7 @@
   };
   const hydrateIcons = (root = document) => root.querySelectorAll("[data-icon]").forEach(el => { el.innerHTML = icon(el.dataset.icon); });
   const updateCounts = () => {
-    document.getElementById("navNewsCount").textContent = news.filter(n => !state.hidden.has(n.id)).length;
+    document.getElementById("navNewsCount").textContent = activeNews().filter(n => !state.hidden.has(n.id)).length;
     document.getElementById("navTopicCount").textContent = new Set([...state.saved, ...state.reported]).size;
     document.querySelectorAll("[data-view]").forEach(btn => btn.classList.toggle("active", btn.dataset.view === state.view));
   };
@@ -91,14 +93,19 @@
     return `<div class="page-heading"><div><div class="eyebrow">${esc(eyebrow)}</div><h1>${esc(title)}</h1><p>${esc(subtitle)}</p></div><div class="heading-actions">${actions}</div></div>`;
   }
   function renderDaily() {
+    const batch = state.selectedDate === "latest" ? window.NEWS_DATA : (history.find(b => b.batchDate === state.selectedDate) || window.NEWS_DATA);
+    const cur = activeNews();
     const items = filteredNews();
-    const todayCount = news.filter(n => n.date === window.NEWS_DATA.batchDate && !state.hidden.has(n.id)).length;
-    const priorityCount = news.filter(n => effScore(n) >= 85 && !state.hidden.has(n.id)).length;
-    const categories = ["全部", ...new Set(news.map(n => n.category))];
-    const dateAction = `<span class="date-chip">${icon("calendar")}2026年12月29日 星期二</span>`;
+    const todayCount = cur.filter(n => n.date === batch.batchDate && !state.hidden.has(n.id)).length;
+    const priorityCount = cur.filter(n => effScore(n) >= 85 && !state.hidden.has(n.id)).length;
+    const categories = ["全部", ...new Set(cur.map(n => n.category))];
+    const dateOptions = ["latest", ...history.map(b => b.batchDate)];
+    const dateAction = `<select class="select-control" id="dateSelect" aria-label="选择日期" title="选择日期查看历史">
+      ${dateOptions.map(d => `<option value="${d}" ${state.selectedDate === d ? "selected" : ""}>${d === "latest" ? "最新（" + displayDate(batch.batchDate) + "）" : displayDate(d) + "归档"}</option>`).join("")}
+    </select>`;
     return `
-      ${pageHeading("DAILY POLICY INTELLIGENCE", "今日咨政选题", "根据您的报告画像，从政策增量、风险传导与可建言性筛选新闻", dateAction)}
-      <div class="automation-strip"><span class="pulse-dot"></span><div><b>今日自动筛选已完成</b><p>${esc(window.NEWS_DATA.note)}</p></div><span>更新于 ${esc(window.NEWS_DATA.updatedAt)}</span></div>
+      ${pageHeading("", "今日咨政选题", "", dateAction)}
+      <div class="automation-strip"><span class="pulse-dot"></span><div><b>${state.selectedDate === "latest" ? "今日自动筛选已完成" : "历史归档 · " + displayDate(batch.batchDate)}</b></div><span>更新于 ${esc(batch.updatedAt || "")}</span></div>
       <section class="kpi-grid">
         ${kpi("news", "今日新增", todayCount, "条", "已去重")}
         ${kpi("flag", "优先上报", priorityCount, "条", "85分以上")}
@@ -155,7 +162,7 @@
     </article>`;
   }
   function renderRightRail() {
-    const picks = sortedNews([...news].filter(n => !state.hidden.has(n.id))).slice(0, 3);
+    const picks = sortedNews([...activeNews()].filter(n => !state.hidden.has(n.id))).slice(0, 3);
     return `<aside class="right-rail">
       <div class="rail-card"><div class="rail-title"><h3>今日优先研判</h3><button data-action="export-daily">导出简报</button></div>
         ${picks.map((n, i) => `<div class="top-pick"><div class="top-pick-head"><span class="rank-number">0${i + 1}</span><button data-action="detail" data-id="${n.id}">${esc(n.title)}</button></div><div class="top-pick-meta"><span>${esc(n.category)}</span><b>${effScore(n)}分</b></div></div>`).join("")}
@@ -348,6 +355,7 @@
     if (event.target.id === "sourceCategory") { state.sourceCategory = event.target.value; render(); }
     if (event.target.id === "sourcePriority") { state.sourcePriority = event.target.value; render(); }
     if (event.target.id === "sourceSearch") { state.sourceQuery = event.target.value; render(); }
+    if (event.target.id === "dateSelect") { state.selectedDate = event.target.value; render(); }
   });
   document.getElementById("globalSearch").addEventListener("input", (event) => { state.search = event.target.value; if (state.view !== "daily") state.view = "daily"; render(); });
   document.addEventListener("keydown", (event) => {
