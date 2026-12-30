@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b2447">
+  <meta name="description" content="基于个人咨政报告画像的每日新闻智能筛选、评分与选题管理系统">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="referrer" content="no-referrer">
+  <title>政研瞭望｜咨政选题智能筛选系统</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div><strong>政研瞭望</strong><small>POLICY INTELLIGENCE</small></div>
+      </div>
+      <div class="nav-caption">研究工作台</div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-view="daily"><span data-icon="news"></span><b>每日筛选</b><em id="navNewsCount">0</em></button>
+        <button class="nav-item" data-view="topics"><span data-icon="bookmark"></span><b>我的选题库</b><em id="navTopicCount">0</em></button>
+        <button class="nav-item" data-view="sources"><span data-icon="source"></span><b>重点来源库</b></button>
+      </nav>
+      <div class="nav-caption">个性化配置</div>
+      <nav class="side-nav">
+        <button class="nav-item" data-view="model"><span data-icon="score"></span><b>评分模型</b></button>
+        <button class="nav-item" data-view="profile"><span data-icon="profile"></span><b>我的报告画像</b></button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="automation-card">
+        <div class="automation-head"><span class="pulse-dot"></span>每日自动筛选已开启</div>
+        <p>每天 07:30 搜集重点来源<br>AI评分后更新今日选题</p>
+        <button data-action="go-model">查看筛选规则 <span>→</span></button>
+      </div>
+      <div class="user-block">
+        <div class="user-avatar">研</div>
+        <div><strong>咨政研究专家</strong><small>专属选题画像已匹配</small></div>
+      </div>
+    </aside>
+
+    <section class="main-shell">
+      <header class="topbar">
+        <div class="mobile-brand"><div class="brand-mark"><span></span><span></span><span></span></div><strong>政研瞭望</strong></div>
+        <div class="global-search">
+          <span data-icon="search"></span>
+          <input id="globalSearch" type="search" placeholder="搜索新闻、政策、关键词或来源" aria-label="全局搜索">
+          <kbd>⌘ K</kbd>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" data-action="refresh" title="按当前模型重新筛选" aria-label="重新筛选"><span data-icon="refresh"></span></button>
+          <button class="button button-primary" data-action="export-daily"><span data-icon="download"></span><b>导出每日简报</b></button>
+        </div>
+      </header>
+      <main id="mainContent" tabindex="-1"></main>
+    </section>
+  </div>
+
+  <nav class="mobile-nav" aria-label="移动端导航">
+    <button class="active" data-view="daily"><span data-icon="news"></span><b>每日筛选</b></button>
+    <button data-view="topics"><span data-icon="bookmark"></span><b>选题库</b></button>
+    <button data-view="sources"><span data-icon="source"></span><b>来源库</b></button>
+    <button data-view="profile"><span data-icon="profile"></span><b>画像</b></button>
+  </nav>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" data-action="close-drawer"></div>
+  <aside class="detail-drawer" id="detailDrawer" aria-label="新闻详情" aria-hidden="true"></aside>
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"><div class="modal" id="modalContent"></div></div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="data/profile.js"></script>
+  <script src="data/news.js"></script>
+  <script src="data/sources.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
