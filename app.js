@@ -2,7 +2,7 @@
   "use strict";
   const news = Array.isArray(window.NEWS_DATA?.items) ? window.NEWS_DATA.items : [];
   const profile = window.PROFILE_DATA || { tracks: [], scoring: [], penalties: [], keywords: [], sampleReports: [] };
-  const baseSources = Array.isArray(window.SOURCE_DATA) ? window.SOURCE_DATA : [];
+  const baseSources = [...(Array.isArray(window.SOURCE_DATA) ? window.SOURCE_DATA : []), ...(Array.isArray(window.SOURCE_EXTRA) ? window.SOURCE_EXTRA : [])];
   const main = document.getElementById("mainContent");
   const drawer = document.getElementById("detailDrawer");
   const drawerBackdrop = document.getElementById("drawerBackdrop");
@@ -126,11 +126,18 @@
         <span class="result-count">筛选出 ${items.length} 条</span>
       </div>
       <div class="dashboard-grid">
-        <section class="news-feed">
-          ${items.length ? items.map(newsCard).join("") : emptyState("没有符合条件的新闻", "可调整主题、分数或搜索条件后重新查看", "filter")}
-        </section>
+        <div class="horizon-column">
+          ${horizonBlock("近期重点", "已发生、正在发酵的风险事件", items.filter(n => n.horizon !== "潜力"))}
+          ${horizonBlock("潜力判断", "尚未发生、但有蛛丝马迹的前瞻信号", items.filter(n => n.horizon === "潜力"))}
+        </div>
         ${renderRightRail()}
       </div>`;
+  }
+  function horizonBlock(title, desc, list) {
+    return `<section class="horizon-section">
+      <div class="horizon-head"><div><h2>${esc(title)}</h2><p>${esc(desc)}</p></div><span class="result-count">${list.length} 条</span></div>
+      <div class="news-feed">${list.length ? list.map(newsCard).join("") : emptyState(`暂无${title}`, "调整主题或日期后再看", "info")}</div>
+    </section>`;
   }
   function kpi(iconName, label, value, unit, note) {
     return `<div class="kpi-card"><div class="kpi-icon">${icon(iconName)}</div><div><small>${esc(label)}</small><strong>${value}<em>${esc(unit)}</em></strong></div><span class="kpi-note">${esc(note)}</span></div>`;
@@ -144,7 +151,7 @@
         <span class="priority-flag ${s < 85 ? "normal" : ""}">${level(s)}</span>
       </div>
       <div class="news-content">
-        <div class="news-meta"><span class="source-badge">${esc(n.source)}</span><span>${esc(n.sourceType)}</span><span class="meta-dot">${displayDate(n.date)} ${esc(n.time)}</span><span class="meta-dot">${esc(n.region)}</span><span class="nature-badge ${n.nature === "中国政策" ? "cn" : n.nature === "事件" ? "ev" : "intl"}">${esc(natureLabel[n.nature] || "政策")}</span>${demoted ? `<span class="nature-note">价值下调${natureDemotion[n.nature]}分</span>` : ""}</div>
+        <div class="news-meta"><span class="source-badge">${esc(n.source)}</span><span>${esc(n.sourceType)}</span><span class="meta-dot">${displayDate(n.date)} ${esc(n.time)}</span><span class="meta-dot">${esc(n.region)}</span><span class="nature-badge ${n.nature === "中国政策" ? "cn" : n.nature === "事件" ? "ev" : "intl"}">${esc(natureLabel[n.nature] || "政策")}</span>${n.horizon === "潜力" ? `<span class="horizon-badge">潜力</span>` : ""}${demoted ? `<span class="nature-note">价值下调${natureDemotion[n.nature]}分</span>` : ""}</div>
         <button class="news-title" data-action="detail" data-id="${n.id}">${esc(n.title)}</button>
         <p class="news-summary">${esc(n.summary)}</p>
         <div class="news-reason"><b>AI推荐理由：</b>${esc(n.reason)}</div>
@@ -230,6 +237,10 @@
       <section class="section-card"><h2>推荐阈值</h2><p>高分仅表示优先研判，仍需专家最终判断</p><div class="threshold-grid">
         ${[[85, "优先上报", "政策级别高、契合度强，可在24小时内形成初稿"], [75, "重点跟踪", "具有写作价值，需补充来源或等待政策落地"], [65, "选题储备", "保留线索，等待新数据和新机制"], [0, "一般关注", "仅作背景，不占用当日核心写作时间"]].map((x, i) => `<div class="threshold-card"><strong>${i === 3 ? "<65" : `≥${x[0]}`}</strong><b>${x[1]}</b><p>${x[2]}</p></div>`).join("")}</div>
       </section>
+      <section class="section-card"><h2>近期重点与潜力判断</h2><p>判别模型把每日线索分为两类，先看已发生、再看能推演</p><div class="threshold-grid">
+        <div class="threshold-card"><strong>近期重点</strong><b>${esc(profile.horizon.recent.name)}</b><p>${esc(profile.horizon.recent.desc)}</p></div>
+        <div class="threshold-card"><strong>潜力判断</strong><b>${esc(profile.horizon.potential.name)}</b><p>${esc(profile.horizon.potential.desc)}</p></div>
+      </div></section>
       <section class="section-card"><h2>扣分与拦截规则</h2><p>避免旧闻翻新、重复写作和把提案误写成已实施政策</p><div class="penalty-list">${profile.penalties.map(p => `<div class="penalty-row"><span>${esc(p.name)}</span><b>${esc(p.value)}</b><span>${esc(p.desc)}</span></div>`).join("")}</div></section>`;
   }
   function renderProfile() {
