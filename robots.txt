@@ -1,2 +1,3 @@
+# 政研瞭望｜仅通过专属链接访问
 User-agent: *
 Disallow: /
