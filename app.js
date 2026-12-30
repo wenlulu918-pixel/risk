@@ -43,12 +43,12 @@
     view: "daily", category: "全部", minScore: 0, search: "", sort: "score",
     saved: new Set(load("saved", [])), reported: new Set(load("reported", [])), hidden: new Set(load("hidden", [])),
     customSources: load("customSources", []), favorites: new Set(load("favorites", [])),
-    topicTab: "all", sourceType: "全部", sourceCategory: "全部", sourcePriority: "全部", sourceQuery: "", selectedDate: "latest"
+    topicTab: "all", sourceType: "全部", sourceCategory: "全部", sourcePriority: "全部", sourceQuery: "", selectedDate: window.NEWS_DATA?.batchDate || ""
   };
   const history = Array.isArray(window.HISTORY?.batches) ? window.HISTORY.batches : [];
   const allSources = () => [...state.customSources, ...baseSources];
   const getNews = (id) => news.find(n => n.id === id) || history.flatMap(b => b.items).find(n => n.id === id);
-  const activeNews = () => state.selectedDate === "latest" ? news : ((history.find(b => b.batchDate === state.selectedDate) || {}).items || news);
+  const activeNews = () => state.selectedDate === window.NEWS_DATA.batchDate ? news : ((history.find(b => b.batchDate === state.selectedDate) || {}).items || news);
   const natureTier = { "事件": 0, "境外政策": 1, "中国政策": 2 };
   const natureDemotion = { "事件": 0, "境外政策": 6, "中国政策": 14 };
   const natureLabel = { "事件": "突发事件", "境外政策": "境外规则", "中国政策": "政策发布" };
@@ -93,19 +93,17 @@
     return `<div class="page-heading"><div><div class="eyebrow">${esc(eyebrow)}</div><h1>${esc(title)}</h1><p>${esc(subtitle)}</p></div><div class="heading-actions">${actions}</div></div>`;
   }
   function renderDaily() {
-    const batch = state.selectedDate === "latest" ? window.NEWS_DATA : (history.find(b => b.batchDate === state.selectedDate) || window.NEWS_DATA);
+    const batch = state.selectedDate === window.NEWS_DATA.batchDate ? window.NEWS_DATA : (history.find(b => b.batchDate === state.selectedDate) || window.NEWS_DATA);
     const cur = activeNews();
     const items = filteredNews();
     const todayCount = cur.filter(n => n.date === batch.batchDate && !state.hidden.has(n.id)).length;
     const priorityCount = cur.filter(n => effScore(n) >= 85 && !state.hidden.has(n.id)).length;
     const categories = ["全部", ...new Set(cur.map(n => n.category))];
-    const dateOptions = ["latest", ...history.map(b => b.batchDate)];
-    const dateAction = `<select class="select-control" id="dateSelect" aria-label="选择日期" title="选择日期查看历史">
-      ${dateOptions.map(d => `<option value="${d}" ${state.selectedDate === d ? "selected" : ""}>${d === "latest" ? "最新（" + displayDate(batch.batchDate) + "）" : displayDate(d) + "归档"}</option>`).join("")}
-    </select>`;
+    const allDates = [...new Set([window.NEWS_DATA.batchDate, ...history.map(b => b.batchDate)])].sort().reverse();
+    const dateAction = `<label class="date-picker"><span>${icon("calendar")}</span><input type="date" id="dateSelect" value="${state.selectedDate}" min="${allDates[allDates.length - 1]}" max="${allDates[0]}" title="选择日期查看"></label>`;
     return `
       ${pageHeading("", "今日咨政选题", "", dateAction)}
-      <div class="automation-strip"><span class="pulse-dot"></span><div><b>${state.selectedDate === "latest" ? "今日自动筛选已完成" : "历史归档 · " + displayDate(batch.batchDate)}</b></div><span>更新于 ${esc(batch.updatedAt || "")}</span></div>
+      <div class="automation-strip"><span class="pulse-dot"></span><div><b>${state.selectedDate === window.NEWS_DATA.batchDate ? "今日自动筛选已完成" : displayDate(batch.batchDate) + "归档"}</b></div><span>更新于 ${esc(batch.updatedAt || "")}</span></div>
       <section class="kpi-grid">
         ${kpi("news", "今日新增", todayCount, "条", "已去重")}
         ${kpi("flag", "优先上报", priorityCount, "条", "85分以上")}
