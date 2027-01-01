@@ -1,6 +1,7 @@
 name: Daily News Crawl
 
 on:
+  push:
   schedule:
     # 23:30 UTC = 北京时间 07:30
     - cron: "30 23 * * *"
