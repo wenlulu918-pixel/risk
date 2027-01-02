@@ -200,7 +200,7 @@ window.HISTORY = {
           "status": "选题储备"
         },
         {
-          "id": "A2027010207",
+          "id": "A2027010206",
           "title": "美国《2026年出口管制现代化法案》两院通过，引发欧盟、日本及白宫对长臂管辖的反对",
           "nature": "事件",
           "horizon": "近期",
@@ -239,7 +239,7 @@ window.HISTORY = {
           "status": "选题储备"
         },
         {
-          "id": "A2027010209",
+          "id": "A2027010208",
           "title": "台湾，推进扩大对大陆半导体出口管制…涵盖芯片、材料、设备",
           "nature": "事件",
           "horizon": "近期",
@@ -356,7 +356,7 @@ window.HISTORY = {
           "status": "选题储备"
         },
         {
-          "id": "A2027010217",
+          "id": "A2027010216",
           "title": "美国出口管制临近 中国芯片制造高度依赖外国设备与技术",
           "nature": "事件",
           "horizon": "近期",
@@ -395,7 +395,7 @@ window.HISTORY = {
           "status": "选题储备"
         },
         {
-          "id": "A2027010218",
+          "id": "A2027010217",
           "title": "美国提出的出口管制法案会怎么收场 中方反制与全球产业链震荡",
           "nature": "事件",
           "horizon": "近期",
@@ -434,13 +434,13 @@ window.HISTORY = {
           "status": "选题储备"
         },
         {
-          "id": "A2027010221",
-          "title": "中国或针对美国半导体出口管制法采取阶段性报复措施",
+          "id": "A2027010218",
+          "title": "美最嚴厲芯片出口管制法案1月1日起生效",
           "nature": "事件",
           "horizon": "近期",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "time": "07:30",
-          "source": "재경일보",
+          "source": "亲友传真",
           "sourceType": "自动聚合（待回溯原文）",
           "category": "国际经贸",
           "region": "全球",
@@ -459,7 +459,7 @@ window.HISTORY = {
             "evidence": 62
           },
           "penalty": 0,
-          "summary": "中国或针对美国半导体出口管制法采取阶段性报复措施（云端自动抓取，正文与数据待回溯原始出处核验）",
+          "summary": "美最嚴厲芯片出口管制法案1月1日起生效（云端自动抓取，正文与数据待回溯原始出处核验）",
           "reason": "规则模型识别为“事件·近期”线索，命中关键词后进入初筛；需人工或AI复核后再作为咨政选题。",
           "angle": "待结合原始出处补充建议切口",
           "outline": [
@@ -468,16 +468,16 @@ window.HISTORY = {
             "对我国或天津的影响",
             "可执行的政策建议"
           ],
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9UWUZMVWpqM0pBWEI5eTFqeDBySGJ2MU5Ea3RvMHVRc2JjVzRjeTM4MXBEdHVnOUUwWXVXUTdNZWlSMVg1bUFRU1JMbG4xYTBMTFkza2hQYUI0UG91cVA3UnZn?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5ZNlFyTE9OdnJ0cDNodkE0NE5ieXB0X3N4czBnd0hqX0xqczlXdk1qRGcyNDlfRGhseHI0LWFZcnFaU01KUkJORnlKVXpJN0dNRUlXNjFQaEdGQdIBVkFVX3lxTE9pV1d1Q0d5YVpTajNTV0JDN2JNMktGWkZwbHQ2M0N6Qm9qUDJ2MWwydjJSdjVEcHNQVE90Tm11aFJwX0hybm5xTm81dlp5NkkzaEV1SkFB?oc=5",
           "verification": "Google News RSS 自动抓取，尚未回溯原文，须二次核验",
           "status": "选题储备"
         },
         {
-          "id": "A2027010226",
+          "id": "A2027010223",
           "title": "元旦两张关税单：中国降税936项，美国给“空气”上锁",
           "nature": "事件",
           "horizon": "近期",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "time": "07:30",
           "source": "风闻",
           "sourceType": "自动聚合（待回溯原文）",
@@ -512,7 +512,7 @@ window.HISTORY = {
           "status": "选题储备"
         },
         {
-          "id": "A2027010228",
+          "id": "A2027010227",
           "title": "美国副总统说全球化结束了，最高60%的关税已经摆上了桌",
           "nature": "事件",
           "horizon": "近期",
@@ -551,7 +551,7 @@ window.HISTORY = {
           "status": "选题储备"
         },
         {
-          "id": "A2027010229",
+          "id": "A2027010228",
           "title": "美国宣布对加拿大乘用车加征关税加方强硬回应- 中国评论新闻",
           "nature": "事件",
           "horizon": "近期",
@@ -590,7 +590,7 @@ window.HISTORY = {
           "status": "选题储备"
         },
         {
-          "id": "A2027010233",
+          "id": "A2027010232",
           "title": "美国提高家具进口关税：中国低价出口模式遭遇反制，习近平经济战略加剧全球贸易失衡",
           "nature": "事件",
           "horizon": "近期",
@@ -629,7 +629,7 @@ window.HISTORY = {
           "status": "选题储备"
         },
         {
-          "id": "A2027010235",
+          "id": "A2027010234",
           "title": "加总理：美国加征汽车关税毫无正当理由",
           "nature": "事件",
           "horizon": "近期",
@@ -668,13 +668,13 @@ window.HISTORY = {
           "status": "选题储备"
         },
         {
-          "id": "A2027010238",
-          "title": "特朗普对进口精炼铜加征15%关税 禁中国汽车进入美国市场",
+          "id": "A2027010239",
+          "title": "比亚迪喊话美国：开放市场就去当地建厂，关税保护变不强",
           "nature": "事件",
           "horizon": "近期",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "time": "07:30",
-          "source": "8world",
+          "source": "汽车之家",
           "sourceType": "自动聚合（待回溯原文）",
           "category": "国际经贸",
           "region": "全球",
@@ -693,7 +693,7 @@ window.HISTORY = {
             "evidence": 62
           },
           "penalty": 0,
-          "summary": "特朗普对进口精炼铜加征15%关税 禁中国汽车进入美国市场（云端自动抓取，正文与数据待回溯原始出处核验）",
+          "summary": "比亚迪喊话美国：开放市场就去当地建厂，关税保护变不强（云端自动抓取，正文与数据待回溯原始出处核验）",
           "reason": "规则模型识别为“事件·近期”线索，命中关键词后进入初筛；需人工或AI复核后再作为咨政选题。",
           "angle": "待结合原始出处补充建议切口",
           "outline": [
@@ -702,7 +702,7 @@ window.HISTORY = {
             "对我国或天津的影响",
             "可执行的政策建议"
           ],
-          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5RMk5wQ2RaRmNYYnBYSzdxeUlSY2hqUm0xQmt0eXc0MVN4eWMza1U4U1FlZDVJUWRXdm5HaFpYTEF1MnBvRWVQNERiQXl3ZWo4VHBnQjllRVJ0S0llUWE1bEVjR1JIMDYyMXJXSHNOamIzdw?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9YUTBldk1BSDhmWWZWQTV0Um93OWVBLVdWVmc3RmtEVC0xNVRpV3VOdFhUUmR4NHVnY0lWS1FDQmwyVW9lWFh2Q1ExM2U3LXFmdFI0Z1RoS2xlT1k?oc=5",
           "verification": "Google News RSS 自动抓取，尚未回溯原文，须二次核验",
           "status": "选题储备"
         }
